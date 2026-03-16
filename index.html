@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mamacita 🌴</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+/* ═══ THEME ═══ */
+:root {
+  --sun:#FF6B1A; --bougain:#FF3FA4; --sea:#00B896;
+  --lime:#C8FF3E; --sand:#FFD166; --sky:#3DD6F5; --rum:#C0392B;
+}
+[data-theme="day"] {
+  --bg:#FFF5E0; --bg2:#FFE8C0; --bg3:#FDDCA0;
+  --text:#1a0a00; --text2:#5a3a10; --text3:#9a7030;
+  --card:#fff8ee; --cb:rgba(180,100,0,0.12); --hr:rgba(180,100,0,0.15);
+  --nav:rgba(255,245,224,0.9); --tag-bg:rgba(255,107,26,0.12); --tag-c:#c04800;
+  --mq-bg:var(--sun); --mq-t:#fff; --accent:var(--sun); --wave-fill:#FFE8C0;
+}
+[data-theme="night"] {
+  --bg:#05090f; --bg2:#080f1a; --bg3:#0d1825;
+  --text:#eeeae0; --text2:#8aa0b8; --text3:#506070;
+  --card:#0a1520; --cb:rgba(61,214,245,0.12); --hr:rgba(255,255,255,0.07);
+  --nav:rgba(5,9,15,0.92); --tag-bg:rgba(0,184,150,0.13); --tag-c:#00c9a7;
+  --mq-bg:#080f1a; --mq-t:var(--sea); --accent:var(--sky); --wave-fill:#080f1a;
+}
+
+/* ═══ RESET ═══ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:none;transition:background .5s,color .5s}
+
+/* ═══ CURSOR ═══ */
+.cur{width:13px;height:13px;border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:difference;background:var(--lime);transition:background .3s}
+[data-theme="night"] .cur{background:#fff}
+
+/* ═══ STARS ═══ */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s}
+[data-theme="night"] #stars{opacity:1}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twk var(--d,3s) var(--dl,0s) ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:var(--o,.7);transform:scale(1)}}
+
+/* ═══ SUN ═══ */
+#sunobj{position:fixed;top:-60px;right:-60px;width:280px;height:280px;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s}
+[data-theme="day"] #sunobj{opacity:1}
+.sray{position:absolute;top:50%;left:50%;width:140px;height:2px;background:linear-gradient(to right,rgba(255,200,80,.3),transparent);transform-origin:0 50%}
+
+/* ═══ NAV ═══ */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1rem 1.8rem;display:flex;justify-content:space-between;align-items:center;background:var(--nav);backdrop-filter:blur(18px);border-bottom:1px solid var(--hr);transition:background .5s,border-color .5s}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.14em;color:var(--text);opacity:.45;transition:color .5s}
+.tog{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--cb);border-radius:50px;padding:6px 15px;cursor:pointer;font-size:12px;font-weight:500;color:var(--text2);transition:all .3s;user-select:none}
+.tog:hover{border-color:var(--sea)}
+.trk{width:34px;height:18px;background:var(--bg3);border-radius:50px;position:relative;border:1px solid var(--hr);transition:background .4s}
+[data-theme="night"] .trk{background:#1a3050}
+.tthumb{width:12px;height:12px;border-radius:50%;position:absolute;top:2px;left:2px;background:var(--sun);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .4s}
+[data-theme="night"] .tthumb{transform:translateX(16px);background:#c5deff}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:7rem 2rem 6rem;text-align:center}
+.hgday{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 90% 70% at 15% 90%,rgba(255,107,26,.3) 0%,transparent 60%),radial-gradient(ellipse 70% 60% at 85% 10%,rgba(255,209,102,.22) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 50% 55%,rgba(255,61,164,.1) 0%,transparent 60%);transition:opacity .5s}
+.hgnight{position:absolute;inset:0;z-index:0;opacity:0;background:radial-gradient(ellipse 80% 70% at 20% 80%,rgba(0,184,150,.18) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 20%,rgba(61,214,245,.14) 0%,transparent 55%),radial-gradient(ellipse 50% 40% at 50% 50%,rgba(255,61,164,.07) 0%,transparent 60%);transition:opacity .5s}
+[data-theme="night"] .hgday{opacity:0}[data-theme="night"] .hgnight{opacity:1}
+.fp{position:absolute;z-index:0;font-size:clamp(55px,9vw,105px);opacity:.12;animation:fpf var(--d,5s) ease-in-out infinite;filter:saturate(0);user-select:none;pointer-events:none}
+[data-theme="night"] .fp{opacity:.06;filter:saturate(0) brightness(2)}
+@keyframes fpf{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(calc(var(--r,0deg) + 3deg))}}
+.h-eye{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--text3);margin-bottom:1.4rem;position:relative;z-index:1;opacity:0;animation:up .8s .3s forwards}
+.h-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(72px,19vw,190px);letter-spacing:.04em;line-height:.88;color:var(--text);position:relative;z-index:1;opacity:0;animation:up .8s .5s forwards;transition:color .5s}
+.h-name .pop{color:var(--accent);display:inline-block;animation:sway 4s ease-in-out infinite;transition:color .5s}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg) skewX(-1deg)}50%{transform:rotate(1.5deg) skewX(1deg)}}
+.h-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2.8vw,28px);color:var(--text2);margin-top:1.2rem;position:relative;z-index:1;opacity:0;animation:up .8s .75s forwards}
+.h-date{margin-top:1.8rem;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--text3);position:relative;z-index:1;opacity:0;animation:up .8s 1s forwards}
+.h-date span{color:var(--accent);transition:color .5s}
+.scroll-n{position:absolute;bottom:4.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--text3);z-index:2;opacity:0;animation:up 1s 1.5s forwards}
+.sline{width:1px;height:46px;background:linear-gradient(to bottom,var(--text3),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.35;transform:scaleY(1.4)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.h-wave{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
+
+/* ═══ MARQUEE ═══ */
+.mqw{overflow:hidden;padding:13px 0;white-space:nowrap;border-top:2px solid var(--text);border-bottom:2px solid var(--text);background:var(--mq-bg);position:relative;z-index:2;transition:background .5s,border-color .5s}
+.mqt{display:inline-flex;animation:tick 24s linear infinite}
+.mqi{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.14em;color:var(--mq-t);padding:0 2rem;transition:color .5s}
+.mdot{color:var(--bougain);transition:color .5s}
+[data-theme="night"] .mdot{color:var(--sea)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:clamp(5rem,11vw,9rem) clamp(1.5rem,6vw,5.5rem);position:relative}
+.sl{font-size:10px;letter-spacing:.36em;text-transform:uppercase;color:var(--text3);margin-bottom:1.2rem;display:flex;align-items:center;gap:13px}
+.sl::before{content:'';width:26px;height:1px;background:currentColor;flex-shrink:0}
+.sh{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,8vw,86px);letter-spacing:.02em;line-height:.95;color:var(--text);transition:color .5s}
+.sh .a{color:var(--accent);transition:color .5s}
+.sb{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,2.2vw,21px);color:var(--text2);line-height:1.72;max-width:640px;margin-top:1.2rem}
+
+/* ═══ BIRTHDAY ═══ */
+#birthday{background:var(--bg);transition:background .5s}
+.bday-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3.5rem;align-items:center}
+@media(max-width:680px){.bday-wrap{grid-template-columns:1fr;gap:2rem}}
+.bday-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(70px,16vw,170px);line-height:.85;letter-spacing:.02em;transition:color .5s}
+.bday-big .ol{-webkit-text-stroke:2px var(--accent);color:transparent;transition:-webkit-text-stroke-color .5s}
+.bday-big .fl{color:var(--bg3);transition:color .5s}
+.bday-msg{display:flex;flex-direction:column;gap:1.5rem}
+.bday-chip{display:inline-flex;align-items:center;gap:7px;background:var(--tag-bg);color:var(--tag-c);padding:5px 15px;border-radius:50px;font-size:11px;font-weight:500;letter-spacing:.17em;text-transform:uppercase;width:fit-content;transition:background .5s,color .5s}
+.bday-q{font-family:'Playfair Display',serif;font-size:clamp(19px,2.6vw,26px);font-style:italic;color:var(--text);line-height:1.5}
+.bday-p{font-size:15px;color:var(--text2);line-height:1.8}
+.bday-p strong{color:var(--text);font-weight:500}
+.bday-dt{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:.24em;color:var(--text3);margin-top:.4rem}
+.dots{display:flex;gap:7px;flex-wrap:wrap;margin-top:.6rem}
+.dot{width:9px;height:9px;border-radius:50%;animation:fd var(--d,2s) var(--dl,0s) ease-in-out infinite}
+@keyframes fd{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ═══ DOSSIER ═══ */
+#know{background:var(--bg2);transition:background .5s}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:1.2rem;margin-top:3rem}
+.kc{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:1.75rem 1.5rem;transition:transform .3s,box-shadow .3s,background .5s,border-color .5s;position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kline,var(--sun));border-radius:18px 18px 0 0}
+.kc:hover{transform:translateY(-5px) rotate(-.8deg)}
+[data-theme="day"] .kc:hover{box-shadow:0 12px 36px rgba(0,0,0,.09)}
+[data-theme="night"] .kc:hover{box-shadow:0 12px 36px rgba(0,0,0,.45)}
+.ke{font-size:2.2rem;margin-bottom:1rem;display:block}
+.kt{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.14em;color:var(--text3);margin-bottom:.4rem}
+.kd{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:var(--text);line-height:1.5}
+
+/* ═══ GOA SPOTS ═══ */
+#goa{background:var(--bg);transition:background .5s}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.3rem;margin-top:3.5rem}
+.sp{background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:2rem 1.75rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s,background .5s,border-color .5s}
+.sp:hover{transform:translateY(-4px)}
+[data-theme="day"] .sp:hover{box-shadow:0 14px 40px rgba(0,0,0,.08)}
+[data-theme="night"] .sp:hover{box-shadow:0 14px 40px rgba(0,184,150,.07)}
+.spn{font-family:'Bebas Neue',sans-serif;font-size:62px;color:var(--text);opacity:.04;position:absolute;top:.4rem;right:1.1rem;line-height:1;pointer-events:none}
+.spi{font-size:2.1rem;margin-bottom:1rem;display:block}
+.spname{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:.05em;color:var(--text);margin-bottom:.6rem;transition:color .5s}
+.spd{font-size:14px;color:var(--text2);line-height:1.7}
+.sploc{display:inline-block;margin-top:1rem;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tag-c);font-weight:500;transition:color .5s}
+.spfun{margin-top:.6rem;font-family:'Playfair Display',serif;font-style:italic;font-size:13px;color:var(--text3);line-height:1.5}
+
+/* ═══ FUN FACTS ═══ */
+#facts{background:var(--bg2);transition:background .5s}
+.facts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.3rem;margin-top:3.5rem}
+.fact-card{background:var(--card);border:1px solid var(--cb);border-radius:18px;padding:2rem 1.75rem;display:flex;gap:1.2rem;align-items:flex-start;transition:transform .3s,background .5s,border-color .5s}
+.fact-card:hover{transform:translateY(-3px) rotate(.4deg)}
+.fact-num{font-family:'Bebas Neue',sans-serif;font-size:48px;line-height:1;color:var(--bg3);flex-shrink:0;width:48px;transition:color .5s}
+.fact-body{}
+.fact-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.1em;color:var(--text);margin-bottom:.4rem;transition:color .5s}
+.fact-text{font-size:14px;color:var(--text2);line-height:1.7}
+
+/* ═══ MUSIC ═══ */
+#music{background:var(--bg);transition:background .5s}
+.music-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:3.5rem;margin-top:3.5rem;align-items:start}
+@media(max-width:700px){.music-grid{grid-template-columns:1fr}}
+.gbars{display:flex;flex-direction:column;gap:11px;margin-top:2rem}
+.gbar{display:flex;align-items:center;gap:13px}
+.glabel{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);width:130px;flex-shrink:0}
+.gtrack{flex:1;height:5px;background:var(--bg3);border-radius:50px;overflow:hidden;transition:background .5s}
+.gfill{height:100%;border-radius:50px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.22,1,.36,1),background .5s}
+.gfill.go{transform:scaleX(1)}
+.gpct{font-size:11px;color:var(--text3);width:34px;text-align:right}
+.player{background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:2rem;transition:background .5s,border-color .5s}
+.plabel{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--text3);margin-bottom:1.2rem}
+.prow{display:flex;align-items:center;gap:13px;margin-bottom:1.5rem}
+.disc{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#222 30%,#555);display:flex;align-items:center;justify-content:center;font-size:21px;animation:spin 4s linear infinite;flex-shrink:0}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.psong{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:2px}
+.partist{font-size:12px;color:var(--text3)}
+.waviz{display:flex;align-items:center;gap:3px;height:30px}
+.wb{width:4px;border-radius:4px;background:var(--accent);animation:wv var(--d,.8s) var(--dl,0s) ease-in-out infinite alternate;transition:background .5s}
+@keyframes wv{from{height:4px}to{height:26px}}
+.ptags{display:flex;flex-wrap:wrap;gap:7px;margin-top:1.4rem}
+.ptag{padding:5px 13px;border-radius:50px;border:1px solid var(--cb);font-size:12px;color:var(--text2);transition:border-color .2s,color .2s,background .5s,border-color .5s;cursor:default}
+.ptag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ QUIZ ═══ */
+#quiz{background:var(--bg2);transition:background .5s}
+.qwrap{max-width:650px;margin:3.5rem auto 0}
+.qcard{background:var(--card);border:1px solid var(--cb);border-radius:24px;padding:2.5rem;transition:background .5s,border-color .5s}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.qnum{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--text3)}
+.qdots{display:flex;gap:6px}
+.qdot{width:8px;height:8px;border-radius:50%;background:var(--bg3);transition:background .4s}
+.qdot.done{background:var(--accent)}
+.qt{font-family:'Playfair Display',serif;font-size:clamp(18px,2.8vw,24px);font-weight:700;color:var(--text);line-height:1.35;margin-bottom:1.75rem;min-height:76px;transition:color .5s}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.2rem}
+@media(max-width:500px){.qopts{grid-template-columns:1fr}}
+.qo{background:var(--bg);border:1.5px solid var(--hr);border-radius:12px;padding:13px 15px;font-size:14px;color:var(--text);cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .15s,color .5s;font-family:'DM Sans',sans-serif;line-height:1.4}
+.qo:hover{border-color:var(--accent);background:var(--bg2);transform:scale(1.01)}
+.qo.correct{background:var(--lime);border-color:var(--lime);color:#1a0a00;font-weight:500;pointer-events:none}
+.qo.wrong{background:rgba(200,0,0,.1);border-color:rgba(200,0,0,.3);pointer-events:none}
+.qo.locked{pointer-events:none}
+.qfb{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;min-height:20px;margin-bottom:1.2rem;display:none}
+.qnxt{background:var(--accent);color:var(--bg);border:none;padding:12px 30px;border-radius:50px;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.1em;cursor:pointer;transition:transform .2s,background .5s;display:none}
+.qnxt:hover{transform:scale(1.04)}
+.qresult{text-align:center;padding:1rem 0;display:none}
+.qrscore{font-family:'Bebas Neue',sans-serif;font-size:86px;color:var(--accent);line-height:1;transition:color .5s}
+.qrmsg{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:var(--text2);margin-top:.8rem;line-height:1.6}
+
+/* ═══ JOKES ═══ */
+#jokes{background:var(--bg);transition:background .5s}
+.joke-box{background:var(--card);border:1px solid var(--cb);border-radius:24px;padding:2.5rem;max-width:700px;margin:3.5rem auto 0;text-align:center;transition:background .5s,border-color .5s}
+.joke-icon{font-size:3rem;margin-bottom:1.2rem;display:block}
+.joke-text{font-family:'Playfair Display',serif;font-size:clamp(19px,2.6vw,25px);font-style:italic;color:var(--text);line-height:1.6;margin-bottom:1.5rem}
+.punchline{font-family:'Bebas Neue',sans-serif;font-size:clamp(24px,4vw,44px);letter-spacing:.04em;color:var(--accent);line-height:1.1;transition:color .5s}
+.joke-btn{background:transparent;border:1.5px solid var(--cb);border-radius:50px;padding:11px 28px;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:.1em;cursor:pointer;color:var(--text2);margin-top:1.5rem;transition:border-color .2s,color .2s,background .5s,border-color .5s}
+.joke-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ═══ LETTER ═══ */
+#letter{background:var(--bg2);transition:background .5s}
+.paper{max-width:680px;background:var(--card);border:1px solid var(--cb);border-radius:20px;padding:clamp(2rem,5vw,4rem);margin:3.5rem auto 0;position:relative;transition:background .5s,border-color .5s}
+.paper::before{content:'✦';position:absolute;top:1.5rem;right:2rem;font-size:20px;color:var(--accent);opacity:.35;transition:color .5s}
+.pdate{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--text3);margin-bottom:2rem}
+.pbody{font-family:'Playfair Display',serif;font-size:clamp(16px,2vw,20px);color:var(--text);line-height:1.9;transition:color .5s}
+.pbody p{margin-bottom:1.5rem}
+.pbody em{font-style:italic;color:var(--accent);transition:color .5s}
+.pbody strong{font-weight:700;color:var(--text)}
+.psig{margin-top:2.5rem;font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--text2)}
+.psig span{display:block;font-size:12px;color:var(--text3);margin-top:4px;font-style:normal;letter-spacing:.14em;text-transform:uppercase}
+
+/* ═══ VIBES ═══ */
+#vibes{background:var(--bg);transition:background .5s}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--hr);border-radius:20px;overflow:hidden;margin-top:3.5rem;transition:border-color .5s}
+@media(max-width:580px){.vg{grid-template-columns:1fr}}
+.vc{padding:2.5rem 2rem;background:var(--card);border-right:1px solid var(--hr);transition:background .5s,border-color .5s}
+.vc:last-child{border-right:none}
+@media(max-width:580px){.vc{border-right:none;border-bottom:1px solid var(--hr)}}
+.vi{font-size:2.4rem;margin-bottom:1rem;display:block}
+.vt{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.1em;color:var(--text);margin-bottom:.5rem;transition:color .5s}
+.vs{font-size:13px;color:var(--text2);line-height:1.68}
+
+/* ═══ FINALE ═══ */
+#finale{background:var(--bg2);text-align:center;padding:9rem 2rem 8rem;position:relative;overflow:hidden;transition:background .5s}
+.fg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 60%,rgba(255,61,164,.09) 0%,transparent 70%);pointer-events:none;transition:background .5s}
+[data-theme="night"] .fg{background:radial-gradient(ellipse 70% 50% at 50% 60%,rgba(0,184,150,.11) 0%,transparent 70%)}
+.fe{font-size:11px;letter-spacing:.36em;text-transform:uppercase;color:var(--text3);margin-bottom:1.4rem;position:relative;z-index:1}
+.fb{font-family:'Bebas Neue',sans-serif;font-size:clamp(58px,14vw,155px);letter-spacing:.04em;line-height:.9;color:var(--text);position:relative;z-index:1;transition:color .5s}
+.fb .pop{color:var(--accent);transition:color .5s}
+.fs{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(17px,2.4vw,24px);color:var(--text2);margin-top:1.5rem;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.65;position:relative;z-index:1}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--bg);border-top:1px solid var(--hr);padding:2rem;text-align:center;transition:background .5s,border-color .5s}
+footer p{font-size:12px;color:var(--text3);font-family:'Playfair Display',serif;font-style:italic}
+
+/* ═══ CONFETTI ═══ */
+.cf{position:fixed;pointer-events:none;z-index:9997;border-radius:2px;animation:cfall var(--d,2s) var(--dl,0s) ease-in both}
+@keyframes cfall{0%{transform:translateY(-20px) rotate(0deg) scale(1);opacity:1}100%{transform:translateY(108vh) rotate(900deg) scale(.4);opacity:0}}
+
+/* ═══ REVEAL ═══ */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .75s,transform .75s}
+.rv.on{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div id="stars"></div>
+<div id="sunobj"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Happy Birthday Mamacita 🌴</span>
+  <button class="tog" onclick="tog()">
+    <span>☀️</span>
+    <div class="trk"><div class="tthumb"></div></div>
+    <span>🌙</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hgday"></div><div class="hgnight"></div>
+  <span class="fp" style="left:-2%;bottom:8%;--d:5s;--r:-8deg">🌴</span>
+  <span class="fp" style="right:-1%;bottom:5%;--d:6s;--r:10deg">🌴</span>
+  <span class="fp" style="left:7%;top:16%;--d:7s;--r:-5deg;font-size:clamp(38px,5vw,65px)">🌴</span>
+  <span class="fp" style="right:6%;top:20%;--d:5.5s;--r:7deg;font-size:clamp(33px,4.5vw,58px)">🌴</span>
+  <p class="h-eye">She arrived. Goa got better.</p>
+  <h1 class="h-name">MA<span class="pop">MA</span><br>CITA</h1>
+  <p class="h-sub">a.k.a Khushi. a.k.a the coolest person in Goa.</p>
+  <p class="h-date">Born <span>March 10th</span> &nbsp;·&nbsp; Made for Goa</p>
+  <div class="scroll-n">scroll<div class="sline"></div></div>
+  <div class="h-wave">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:80px">
+      <path id="wp" fill-opacity="1" d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mqw">
+  <div class="mqt">
+    <span class="mqi">Thar Queen <span class="mdot">✦</span></span>
+    <span class="mqi">Matcha Everything <span class="mdot">✦</span></span>
+    <span class="mqi">Pilates Daily <span class="mdot">✦</span></span>
+    <span class="mqi">Crispy Goan Fish <span class="mdot">✦</span></span>
+    <span class="mqi">Architect Brain <span class="mdot">✦</span></span>
+    <span class="mqi">F1 Sticker Energy <span class="mdot">✦</span></span>
+    <span class="mqi">Padaria Prazeres Loyalist <span class="mdot">✦</span></span>
+    <span class="mqi">Haryanvi Rap On Full Blast <span class="mdot">✦</span></span>
+    <span class="mqi">Born March 10th <span class="mdot">✦</span></span>
+    <span class="mqi">Thar Queen <span class="mdot">✦</span></span>
+    <span class="mqi">Matcha Everything <span class="mdot">✦</span></span>
+    <span class="mqi">Pilates Daily <span class="mdot">✦</span></span>
+    <span class="mqi">Crispy Goan Fish <span class="mdot">✦</span></span>
+    <span class="mqi">Architect Brain <span class="mdot">✦</span></span>
+    <span class="mqi">F1 Sticker Energy <span class="mdot">✦</span></span>
+    <span class="mqi">Padaria Prazeres Loyalist <span class="mdot">✦</span></span>
+    <span class="mqi">Haryanvi Rap On Full Blast <span class="mdot">✦</span></span>
+    <span class="mqi">Born March 10th <span class="mdot">✦</span></span>
+  </div>
+</div>
+
+<!-- BIRTHDAY -->
+<section id="birthday">
+  <p class="sl rv">Belated but genuinely meant —</p>
+  <div class="bday-wrap">
+    <div class="bday-big rv">
+      <div class="ol">HBD</div>
+      <div class="fl" style="font-size:clamp(38px,8vw,85px)">MAMACITA</div>
+    </div>
+    <div class="bday-msg rv">
+      <span class="bday-chip">🎂 March 10th</span>
+      <p class="bday-q">"Some birthdays get a text. Yours gets a whole website. You're welcome."</p>
+      <p class="bday-p">
+        Okay so the timing is a little off — but great things always arrive fashionably late. Like monsoon sunsets. Like finding the exact right song at the exact right moment on a highway. Like stumbling into <strong>Padaria Prazeres</strong> when you're starving and it turns out to be the best breakfast of your life.<br><br>
+        You turned another year older on March 10th and honestly? The year got a serious upgrade.
+      </p>
+      <p class="bday-dt">10 · 03 · XXVI &nbsp;—&nbsp; worth celebrating properly</p>
+      <div class="dots">
+        <div class="dot" style="background:#FF6B1A;--d:2s;--dl:0s"></div>
+        <div class="dot" style="background:#FF3FA4;--d:2.3s;--dl:.2s"></div>
+        <div class="dot" style="background:#00B896;--d:2.1s;--dl:.4s"></div>
+        <div class="dot" style="background:#FFD166;--d:1.9s;--dl:.1s"></div>
+        <div class="dot" style="background:#C8FF3E;--d:2.4s;--dl:.3s"></div>
+        <div class="dot" style="background:#3DD6F5;--d:2.2s;--dl:.5s"></div>
+        <div class="dot" style="background:#FF6B1A;--d:2.1s;--dl:.15s"></div>
+        <div class="dot" style="background:#FF3FA4;--d:1.8s;--dl:.35s"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOSSIER -->
+<section id="know">
+  <p class="sl rv">A profile nobody asked for —</p>
+  <h2 class="sh rv">The <span class="a">Mamacita</span><br>Dossier</h2>
+  <p class="sb rv">Everything we know. Everything confirmed. Nothing deniable.</p>
+  <div class="kg">
+    <div class="kc rv" style="--kline:#FF6B1A">
+      <span class="ke">🚙</span>
+      <p class="kt">The Ride</p>
+      <p class="kd">Drives a Thar. Not a car — a whole personality statement. Every road is automatically an off-road.</p>
+    </div>
+    <div class="kc rv" style="--kline:#00B896">
+      <span class="ke">🍵</span>
+      <p class="kt">The Fuel</p>
+      <p class="kd">Matcha. Always matcha. Not chai, not coffee, not "whatever's fine." Matcha. Standards are standards.</p>
+    </div>
+    <div class="kc rv" style="--kline:#FF3FA4">
+      <span class="ke">🧘‍♀️</span>
+      <p class="kt">The Practice</p>
+      <p class="kd">Pilates. Daily. Core that could withstand a Goa monsoon. Serenity that could calm the Mandovi river.</p>
+    </div>
+    <div class="kc rv" style="--kline:#FFD166">
+      <span class="ke">🐟</span>
+      <p class="kt">The Weakness</p>
+      <p class="kd">Fried Goan fish. Crispy skin, fresh catch, lime squeezed on top, eaten within 10 metres of the ocean. Non. Negotiable.</p>
+    </div>
+    <div class="kc rv" style="--kline:#C8FF3E">
+      <span class="ke">🏛️</span>
+      <p class="kt">The Superpower</p>
+      <p class="kd">Architect. Looks at an empty plot and sees the future. Everyone else sees an empty plot and maybe a parking space.</p>
+    </div>
+    <div class="kc rv" style="--kline:#3DD6F5">
+      <span class="ke">🎶</span>
+      <p class="kt">Current Phase</p>
+      <p class="kd">Haryanvi rap. Hard beats, zero apologies, full volume. The Thar's speakers are living their best life right now.</p>
+    </div>
+    <div class="kc rv" style="--kline:#FF6B1A">
+      <span class="ke">🏎️</span>
+      <p class="kt">The Sticker</p>
+      <p class="kd">The kind of person who gives away an F1 sticker on first meeting. Casually. Like it's nothing. It's not nothing.</p>
+    </div>
+    <div class="kc rv" style="--kline:#FF3FA4">
+      <span class="ke">☕</span>
+      <p class="kt">Starbucks Energy</p>
+      <p class="kd">Has the ability to make a Starbucks feel like the start of something good. That is a genuinely rare skill.</p>
+    </div>
+    <div class="kc rv" style="--kline:#00B896">
+      <span class="ke">🥐</span>
+      <p class="kt">Breakfast Curator</p>
+      <p class="kd">Padaria Prazeres. A Portuguese bakery most Goa tourists never find. She finds it. She takes people there. She knows.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GOA SPOTS -->
+<section id="goa">
+  <p class="sl rv">For the Goa girl who already knows Goa —</p>
+  <h2 class="sh rv">The <span class="a">Real</span> Goa<br>List</h2>
+  <p class="sb rv">Not the tourist trail. The actual one. The kind that requires a Thar.</p>
+  <div class="sg">
+    <div class="sp rv">
+      <span class="spn">01</span>
+      <span class="spi">🥐</span>
+      <p class="spname">Padaria Prazeres</p>
+      <p class="spd">A tiny Portuguese bakery tucked in Panjim that exists on a different frequency from the rest of the world. Pastéis de nata, fresh bread, strong coffee, slow mornings. The kind of place you take people you want to impress. Works every time.</p>
+      <span class="sploc">📍 Panjim</span>
+      <p class="spfun">The breakfast that ruins all other breakfasts.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">02</span>
+      <span class="spi">🏚️</span>
+      <p class="spname">Fontainhas Latin Quarter</p>
+      <p class="spd">Goa's oldest surviving neighbourhood. Portuguese azulejo tiles, crumbling Baroque facades, bougainvillea on every balcony, cats everywhere. Walking through it feels like falling into a different century. An architect's actual paradise.</p>
+      <span class="sploc">📍 Panjim</span>
+      <p class="spfun">Impossible to walk through without stopping every 10 steps.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">03</span>
+      <span class="spi">⛪</span>
+      <p class="spname">Basilica of Bom Jesus</p>
+      <p class="spd">Built in 1605. UNESCO World Heritage. Baroque architecture that's survived 400 years of Goa monsoons without flinching. The kind of building that makes you genuinely stop and stare. St. Francis Xavier has been here since 1622. Still pulling crowds.</p>
+      <span class="sploc">📍 Old Goa</span>
+      <p class="spfun">Free architecture masterclass, no admission fee.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">04</span>
+      <span class="spi">🌅</span>
+      <p class="spname">Chapora Fort</p>
+      <p class="spd">The Dil Chahta Hai fort. Red laterite cliffs, the Chapora river below, the Arabian Sea beyond. Sunset from the ramparts is one of those views that makes your phone camera feel completely inadequate. Rough trail up — Thar energy required.</p>
+      <span class="sploc">📍 North Goa</span>
+      <p class="spfun">Trail was designed specifically for Thar owners. Probably.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">05</span>
+      <span class="spi">🐚</span>
+      <p class="spname">Butterfly Beach</p>
+      <p class="spd">No road access. Boat or a long jungle trail only. Completely secluded white sand, butterflies literally everywhere, silence except for waves. One of Goa's most protected secrets. Worth every minute of getting there.</p>
+      <span class="sploc">📍 South Goa</span>
+      <p class="spfun">Tourists don't know about it. She definitely does.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">06</span>
+      <span class="spi">🕌</span>
+      <p class="spname">Sé Cathedral</p>
+      <p class="spd">Largest church in Asia. Portuguese Manueline Gothic. The Golden Bell — said to be the finest in the world. Construction began in 1562 and took 90 years. 90 years. Every stone is intentional. An architect would never recover from this visit.</p>
+      <span class="sploc">📍 Old Goa</span>
+      <p class="spfun">90 years to build. Worth every single one.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">07</span>
+      <span class="spi">🐟</span>
+      <p class="spname">Calangute Fish Shacks</p>
+      <p class="spd">Morning catch, open-air shacks, fried Goan fish that ruins all other fish for you permanently. Lime, masala, cold drink. No shoes required. No Instagram filter needed. Just sit and eat and stare at the ocean. Life reduced to its essentials.</p>
+      <span class="sploc">📍 North Goa</span>
+      <p class="spfun">The fried fish pilgrimage. It's sacred.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">08</span>
+      <span class="spi">🌿</span>
+      <p class="spname">Divar Island</p>
+      <p class="spd">Take the free ferry from Old Goa. Suddenly: colonial mansions, paddy fields, centuries-old churches, zero tourists, time running at half speed. Goa before Goa became a destination. A reminder of what this place actually is underneath everything.</p>
+      <span class="sploc">📍 Tiswadi</span>
+      <p class="spfun">The Goa that rewards people who look properly.</p>
+    </div>
+    <div class="sp rv">
+      <span class="spn">09</span>
+      <span class="spi">🌊</span>
+      <p class="spname">Agonda Beach</p>
+      <p class="spd">South Goa's quietest beach. No parties, no DJ sets, no beach vendors every five metres. Olive ridley turtles nest here from November to March. Hammocks, coconut palms, the sound of actual waves. This is what people think of when they think 'Goa' before they arrive.</p>
+      <span class="sploc">📍 South Goa</span>
+      <p class="spfun">The beach that keeps its promises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUN FACTS -->
+<section id="facts">
+  <p class="sl rv">Things that are objectively true —</p>
+  <h2 class="sh rv">Certified <span class="a">Facts</span><br>About Mamacita</h2>
+  <div class="facts-grid">
+    <div class="fact-card rv">
+      <div class="fact-num">01</div>
+      <div class="fact-body">
+        <p class="fact-title">The Thar Effect</p>
+        <p class="fact-text">Studies show that a Thar automatically makes its driver 40% cooler. Data is skewed because Mamacita was already at the ceiling. Scientists are baffled.</p>
+      </div>
+    </div>
+    <div class="fact-card rv">
+      <div class="fact-num">02</div>
+      <div class="fact-body">
+        <p class="fact-title">The Matcha Commitment</p>
+        <p class="fact-text">She has never once said "chai is fine." Not once. This level of dedication to a morning ritual is statistically unusual and honestly quite admirable.</p>
+      </div>
+    </div>
+    <div class="fact-card rv">
+      <div class="fact-num">03</div>
+      <div class="fact-body">
+        <p class="fact-title">The Pilates Paradox</p>
+        <p class="fact-text">Does pilates every day, then immediately eats fried fish. The balance. The discipline. The complete lack of guilt. This is what peak living looks like.</p>
+      </div>
+    </div>
+    <div class="fact-card rv">
+      <div class="fact-num">04</div>
+      <div class="fact-body">
+        <p class="fact-title">The Haryanvi Goa Overlap</p>
+        <p class="fact-text">Driving through Old Goa's 400-year-old Portuguese streets while playing Haryanvi rap at full volume is deeply chaotic and somehow completely correct. The vibes align.</p>
+      </div>
+    </div>
+    <div class="fact-card rv">
+      <div class="fact-num">05</div>
+      <div class="fact-body">
+        <p class="fact-title">Architect Mode: Always On</p>
+        <p class="fact-text">Cannot enter a building without silently analysing the load-bearing structure. Has opinions about every ceiling. Fontainhas is basically a personal crisis every single time.</p>
+      </div>
+    </div>
+    <div class="fact-card rv">
+      <div class="fact-num">06</div>
+      <div class="fact-body">
+        <p class="fact-title">The F1 Sticker Move</p>
+        <p class="fact-text">Giving someone an F1 sticker on first meeting is the most charismatic possible thing a person can do. No notes. Historians will study this interaction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+  <p class="sl rv">On the aux at all times —</p>
+  <h2 class="sh rv">The <span class="a">Playlist</span><br>Report</h2>
+  <div class="music-grid">
+    <div>
+      <p class="sb rv" style="margin-top:0">She listens to everything — lo-fi at Padaria Prazeres, ambient at a South Goa shack, whatever the moment needs. But right now, the Thar is running Haryanvi rap and the windows are down.</p>
+      <p class="sb rv" style="font-size:15px;margin-top:1.2rem">Someone who genuinely listens to all kinds of music is genuinely open — to places, people, sounds they haven't heard yet. The Haryanvi phase just means the energy is exactly where it should be.</p>
+      <div class="gbars rv">
+        <div class="gbar"><span class="glabel">Haryanvi Rap</span><div class="gtrack"><div class="gfill" style="--w:.92"></div></div><span class="gpct">92%</span></div>
+        <div class="gbar"><span class="glabel">All Genres</span><div class="gtrack"><div class="gfill" style="--w:.87"></div></div><span class="gpct">87%</span></div>
+        <div class="gbar"><span class="glabel">Goa Sunsets</span><div class="gtrack"><div class="gfill" style="--w:1"></div></div><span class="gpct">100%</span></div>
+        <div class="gbar"><span class="glabel">Thar Sessions</span><div class="gtrack"><div class="gfill" style="--w:.96"></div></div><span class="gpct">96%</span></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="player">
+        <p class="plabel">Now playing — in her head, always</p>
+        <div class="prow">
+          <div class="disc">🎵</div>
+          <div>
+            <p class="psong">Something Haryanvi & Hard</p>
+            <p class="partist">Windows Down · Thar Edition · Volume: Max</p>
+          </div>
+        </div>
+        <div class="waviz">
+          <div class="wb" style="--d:.6s;--dl:0s"></div>
+          <div class="wb" style="--d:.8s;--dl:.1s"></div>
+          <div class="wb" style="--d:.5s;--dl:.2s"></div>
+          <div class="wb" style="--d:.9s;--dl:.05s"></div>
+          <div class="wb" style="--d:.7s;--dl:.15s"></div>
+          <div class="wb" style="--d:.6s;--dl:.25s"></div>
+          <div class="wb" style="--d:.85s;--dl:.3s"></div>
+          <div class="wb" style="--d:.55s;--dl:.0s"></div>
+          <div class="wb" style="--d:.75s;--dl:.2s"></div>
+          <div class="wb" style="--d:.65s;--dl:.1s"></div>
+          <div class="wb" style="--d:.7s;--dl:.05s"></div>
+          <div class="wb" style="--d:.5s;--dl:.35s"></div>
+        </div>
+        <div class="ptags">
+          <span class="ptag">🔥 Haryanvi</span>
+          <span class="ptag">🚙 Car sessions</span>
+          <span class="ptag">🌊 Sunset drives</span>
+          <span class="ptag">🎸 All genres</span>
+          <span class="ptag">☕ Matcha mornings</span>
+          <span class="ptag">🌴 Goa coded</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOKES -->
+<section id="jokes">
+  <p class="sl rv">Mandatory comedy section —</p>
+  <h2 class="sh rv">Three <span class="a">Jokes</span><br>For Mamacita</h2>
+  <p class="sb rv">Quality not guaranteed. Laughter mandatory. Hit the button for the next one.</p>
+  <div class="joke-box rv">
+    <span class="joke-icon" id="ji">😂</span>
+    <p class="joke-text" id="jt"></p>
+    <p class="punchline" id="jp"></p>
+    <button class="joke-btn" onclick="nextJoke()">Next joke →</button>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <p class="sl rv">Let's test some knowledge —</p>
+  <h2 class="sh rv">The <span class="a">Mamacita</span><br>Knowledge Test</h2>
+  <p class="sb rv">5 questions about the birthday girl. No cheating. Results will be judged.</p>
+  <div class="qwrap rv">
+    <div class="qcard">
+      <div id="qv">
+        <div class="qmeta">
+          <span class="qnum" id="qn">Question 1 / 5</span>
+          <div class="qdots" id="qdts">
+            <div class="qdot"></div><div class="qdot"></div><div class="qdot"></div><div class="qdot"></div><div class="qdot"></div>
+          </div>
+        </div>
+        <p class="qt" id="qtxt"></p>
+        <div class="qopts" id="qop"></div>
+        <p class="qfb" id="qfb"></p>
+        <button class="qnxt" id="qnxt" onclick="nxtQ()">Next →</button>
+      </div>
+      <div class="qresult" id="qres">
+        <p class="qrscore" id="qscr">0/5</p>
+        <p class="qrmsg" id="qmsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIBES -->
+<section id="vibes">
+  <p class="sl rv">In three words —</p>
+  <h2 class="sh rv">Mamacita<br><span class="a">Summarised</span></h2>
+  <div class="vg">
+    <div class="vc rv">
+      <span class="vi">🌊</span>
+      <p class="vt">Unbothered</p>
+      <p class="vs">Doesn't drink much. Doesn't need to. Has more fun than everyone else in the room regardless. The Thar does all the talking.</p>
+    </div>
+    <div class="vc rv">
+      <span class="vi">🔥</span>
+      <p class="vt">Deliberate</p>
+      <p class="vs">Matcha over instant. Pilates over random gym visits. Padaria over a hotel breakfast buffet. Every single choice is on purpose. She lives intentionally.</p>
+    </div>
+    <div class="vc rv">
+      <span class="vi">🌴</span>
+      <p class="vt">Goa-coded</p>
+      <p class="vs">Not just someone who lives here. Someone who actually understands it — the architecture, the food, the beaches, the pace. That's rare. That's earned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letter">
+  <p class="sl rv">A note, properly —</p>
+  <h2 class="sh rv">Dear <span class="a">Mamacita,</span></h2>
+  <div class="paper rv">
+    <p class="pdate">March 2026 — Goa</p>
+    <div class="pbody">
+      <p>Belated happy birthday — and yes, belated on purpose because great things always deserve more thought than a rushed "HBD" on the day. You deserved a whole thing. So here it is.</p>
+      <p>You turned another year older on March 10th, and the version of you that exists right now — the one who drives a Thar through Goa with Haryanvi rap playing and <em>matcha in the cupholder</em> — is genuinely one of the more interesting people this city has.</p>
+      <p>You're an architect who can't look at a building without understanding it. Someone who listens to everything and judges nothing. The kind of person who knows where Padaria Prazeres is and, more importantly, knows <strong>when</strong> to take someone there.</p>
+      <p>You hand out F1 stickers like they're nothing. They're not nothing. Small generous acts like that are exactly how people remember you — not because you meant to leave an impression, but because you just naturally do.</p>
+      <p>Goa is lucky to have you in it, Mamacita. You understand it in a way most people spend years trying to and never quite get there. The food, the buildings, the hidden beaches, the pace — you get all of it.</p>
+      <p>Happy birthday — <em>late, loud, and meant completely.</em> Here's to another year of crispy Goan fish, Haryanvi rap at maximum volume, matcha that's always just right, and roads that were clearly designed for a Thar.</p>
+    </div>
+    <div class="psig">
+      — The Internet 🌴
+      <span>March 2026 · Goa</span>
+    </div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section id="finale">
+  <div class="fg"></div>
+  <p class="fe rv">And that's a wrap —</p>
+  <h2 class="fb rv">Happy<br><span class="pop">Birthday</span><br>Mamacita</h2>
+  <p class="fs rv">
+    Goa is lucky to have you. 🌴<br>
+    The Thar is lucky to have you. 🚙<br>
+    The fried fish is lucky to be eaten by you. 🐟
+  </p>
+</section>
+
+<footer>
+  <p>Made for Mamacita — a.k.a Khushi — born March 10th, living in Goa, running on matcha and good taste 🌴</p>
+</footer>
+
+<script>
+// CURSOR
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => { cur.style.left=e.clientX+'px'; cur.style.top=e.clientY+'px'; });
+
+// STARS
+const sl = document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2.5+.8;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--dl:${Math.random()*6}s;--o:${.35+Math.random()*.65}`;
+  sl.appendChild(s);
+}
+
+// SUNRAYS
+const sun=document.getElementById('sunobj');
+for(let i=0;i<18;i++){
+  const r=document.createElement('div'); r.className='sray';
+  r.style.transform=`rotate(${i*20}deg)`;
+  sun.appendChild(r);
+}
+
+// THEME
+function tog(){
+  const h=document.documentElement;
+  const n=h.getAttribute('data-theme')==='day'?'night':'day';
+  h.setAttribute('data-theme',n);
+  const wp=document.getElementById('wp');
+  if(wp) wp.style.fill=n==='night'?'#080f1a':'#FFE8C0';
+}
+document.getElementById('wp').style.fill='#FFE8C0';
+
+// SCROLL REVEAL
+const rio=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting) setTimeout(()=>e.target.classList.add('on'), i%5*80);
+  });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+
+// GENRE BARS — animate when visible
+const gio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.gfill').forEach(f=>{
+        f.style.transform=`scaleX(${f.style.getPropertyValue('--w')||1})`;
+        f.classList.add('go');
+      });
+      gio.disconnect();
+    }
+  });
+},{threshold:.3});
+gio.observe(document.getElementById('music'));
+
+// JOKES
+const jokes=[
+  {icon:'😂',setup:'Why did the architect bring a ladder to the bar?',punch:'Because she heard the drinks were on the house. She needed to check the structural integrity first.'},
+  {icon:'🚙',setup:'What does Mamacita say when someone asks if her Thar is too big for the parking spot?',punch:'"The parking spot is too small for my Thar." Correct answer. No notes.'},
+  {icon:'🍵',setup:'How does Mamacita take her matcha?',punch:'"Seriously." — No sugar, no oat milk debate, no nonsense. Just deeply, personally, ceremonially serious.'},
+  {icon:'🧘‍♀️',setup:'What did the pilates instructor say when Mamacita\'s core gave out?',punch:'Nothing. Her core has never given out. This is a fictional scenario with no basis in reality.'},
+  {icon:'🐟',setup:'What\'s the only acceptable response when someone says "I don\'t like Goan fish"?',punch:'"You\'ve clearly been eating the wrong Goan fish. Come with me." — Mamacita, probably, already walking toward the shack.'},
+  {icon:'🏎️',setup:'Why did she give away an F1 sticker on a first meeting?',punch:'Because she\'s built different. That\'s the whole joke. That\'s the whole answer.'}
+];
+let ji=0;
+function showJoke(){
+  const j=jokes[ji%jokes.length];
+  document.getElementById('ji').textContent=j.icon;
+  document.getElementById('jt').textContent=j.setup;
+  document.getElementById('jp').textContent=j.punch;
+}
+function nextJoke(){ ji++; showJoke(); }
+showJoke();
+
+// QUIZ
+const Qs=[
+  {q:'What does Mamacita drive?',opts:['A Scorpio N','A Thar','A Fortuner','A Swift with big dreams'],ans:1,win:'✅ The Thar! Obviously. What else could it possibly be.',lose:'❌ A Thar. Not just a car — a whole personality.'},
+  {q:'What is Mamacita\'s non-negotiable morning drink?',opts:['Strong chai','Cold brew','Matcha','Whatever is available'],ans:2,win:'✅ Matcha. Always matcha. Standards maintained.',lose:'❌ Matcha. "Whatever is available" is not in her vocabulary.'},
+  {q:'What is her workout of choice?',opts:['CrossFit','Running on the beach','Regular gym','Pilates'],ans:3,win:'✅ Pilates! Daily. Core of actual steel.',lose:'❌ Pilates. The discipline is real.'},
+  {q:'What food is her absolute weakness in Goa?',opts:['Prawn curry','Bebinca','Fried Goan fish','Pav bhaji from a beach shack'],ans:2,win:'✅ Fried Goan fish! Crispy, perfect, sacred.',lose:'❌ Fried Goan fish. Crispy, fresh, non-negotiable.'},
+  {q:'Which Goa breakfast spot is Mamacita a loyalist of?',opts:['A five-star hotel buffet','Any Starbucks','Padaria Prazeres','The nearest South Indian place'],ans:2,win:'✅ Padaria Prazeres! The Portuguese bakery in Panjim. She has taste.',lose:'❌ Padaria Prazeres — a tiny Portuguese gem in Panjim that most tourists never find.'}
+];
+let qi=0,score=0,answered=false;
+function loadQ(){
+  const q=Qs[qi];
+  document.getElementById('qn').textContent=`Question ${qi+1} / ${Qs.length}`;
+  document.getElementById('qtxt').textContent=q.q;
+  document.getElementById('qfb').style.display='none';
+  document.getElementById('qnxt').style.display='none';
+  answered=false;
+  document.querySelectorAll('.qdot').forEach((d,i)=>d.classList.toggle('done',i<qi));
+  const op=document.getElementById('qop'); op.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button'); b.className='qo'; b.textContent=o;
+    b.onclick=()=>ansQ(i); op.appendChild(b);
+  });
+}
+function ansQ(i){
+  if(answered)return; answered=true;
+  const q=Qs[qi],fb=document.getElementById('qfb'),nx=document.getElementById('qnxt');
+  document.querySelectorAll('.qo').forEach((b,idx)=>{
+    b.classList.add('locked');
+    if(idx===q.ans) b.classList.add('correct');
+    else if(idx===i) b.classList.add('wrong');
+  });
+  if(i===q.ans){score++; fb.textContent=q.win; fb.style.color='var(--sea)';}
+  else{fb.textContent=q.lose; fb.style.color='#e07070';}
+  fb.style.display='block'; nx.style.display='inline-block';
+  if(qi===Qs.length-1) nx.textContent='See results 🎉';
+}
+function nxtQ(){
+  qi++;
+  if(qi<Qs.length) loadQ();
+  else{
+    document.getElementById('qv').style.display='none';
+    document.getElementById('qres').style.display='block';
+    document.getElementById('qscr').textContent=`${score}/5`;
+    const msgs=['0/5 — Bold attempt. Study harder. 😂','1/5 — Getting somewhere. Slowly. 👀','2/5 — You know the basics at least. 🤷','3/5 — Decent. She would probably accept this. 😌','4/5 — Impressive. Paying real attention. 🌟','5/5 — Perfect score. She\'d be genuinely pleased. 🏆'];
+    document.getElementById('qmsg').textContent=msgs[score];
+  }
+}
+loadQ();
+
+// CONFETTI BURST on load
+function burst(){
+  const cols=['#FF6B1A','#FF3FA4','#00B896','#FFD166','#C8FF3E','#3DD6F5','#fff'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div'); c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}vw;top:-12px;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;background:${cols[Math.floor(Math.random()*cols.length)]};--d:${1.8+Math.random()*2.4}s;--dl:${Math.random()*1.2}s;border-radius:${Math.random()>.5?'50%':'3px'}`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+setTimeout(burst,1000);
+</script>
+</body>
+</html>
